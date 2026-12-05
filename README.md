@@ -18,3 +18,20 @@ npm run dev
 ```
 
 Buka [http://localhost:3000](http://localhost:3000) di browser.
+
+## Deploy ke Hostinger Web Hosting Premium
+
+Project ini sudah dikonfigurasi dengan `output: 'export'` di `next.config.ts` sehingga `npm run build` menghasilkan folder static `out/`.
+
+### Cara 1: Upload Manual ke `public_html`
+1. Jalankan `npm run build` untuk membuat folder `out/`.
+2. Zip **isi** folder `out/` (termasuk `index.html`, `_next/`, `images/`, dan `.htaccess`).
+3. Buka **Hostinger hPanel → Files → File Manager → `public_html`**, upload zip lalu **Extract**.
+
+### Cara 2: Otomatis via GitHub Actions
+Workflow sudah tersedia di `.github/workflows/deploy-hostinger.yml`. Tambahkan **Repository Secrets** berikut di GitHub (**Settings → Secrets and variables → Actions**):
+- `FTP_SERVER` (host/IP FTP dari hPanel → *Files → FTP Accounts*)
+- `FTP_USERNAME`
+- `FTP_PASSWORD`
+
+Setiap kali push ke branch `main`, GitHub Actions akan otomatis build `out/` dan mengirimkannya ke `public_html/`.

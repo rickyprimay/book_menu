@@ -77,7 +77,7 @@ export const FrontCoverPage = React.forwardRef<
         <div className="cover-top-meta">
           <span>{SHOP_INFO.established}</span>
           <span className="cover-dot">✦</span>
-          <span>SENOPATI · JAKARTA</span>
+          <span>KURIPAN · PURWODADI</span>
         </div>
 
         <div className="cover-emblem">
